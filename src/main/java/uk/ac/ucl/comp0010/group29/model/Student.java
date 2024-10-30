@@ -4,14 +4,14 @@
  * @version 1.0
  * @author Jennifer
  */
-package uk.ac.ucl.comp0010.model;
+package uk.ac.ucl.comp0010.group29.model;
 
-import javax.persistence.Entity;
-import javax.persistence.Table;
-import javax.persistence.Id;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.OneToMany;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Id;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.OneToMany;
 import java.util.ArrayList;
 import java.util.List;
 
