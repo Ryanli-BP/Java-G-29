@@ -30,7 +30,7 @@ public class Registration {
     return id;
   }
 
-  public Long setId(Long id) {
+  public void setId(Long id) {
     this.id = id;
   }
 
@@ -38,7 +38,7 @@ public class Registration {
     return student;
   }
 
-  public Student setStudent(Student student) {
+  public void setStudent(Student student) {
     this.student = student;
   }
 
@@ -46,7 +46,7 @@ public class Registration {
     return module;
   }
 
-  public Module setModule(Module module) {
+  public void setModule(Module module) {
     this.module = module;
   }
 }
