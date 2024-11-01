@@ -30,6 +30,18 @@ public class Registration {
     return id;
   }
 
+  public Long setId(Long id) {
+    this.id = id;
+  }
+
+  public Student getStudent() {
+    return student;
+  }
+
+  public Student setStudent(Student student) {
+    this.student = student;
+  }
+
   public Module getModule() {
     return module;
   }
