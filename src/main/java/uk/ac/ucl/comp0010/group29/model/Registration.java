@@ -7,6 +7,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 
+/**
+ * A class for the registration of a student to a module.
+ */
 @Entity
 public class Registration {
   @Id
@@ -21,6 +24,18 @@ public class Registration {
   @JoinColumn(name = "module_code")
   private Module module;
 
+  /**
+   * Instantiates a new default Registration object.
+   */
+  public Registration() {
+  }
+
+  /**
+   * Instantiates a new Registration.
+   *
+   * @param student the student
+   * @param module  the module
+   */
   public Registration(Student student, Module module) {
     this.student = student;
     this.module = module;
