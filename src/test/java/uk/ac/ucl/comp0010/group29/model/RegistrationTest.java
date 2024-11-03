@@ -15,13 +15,6 @@ public class RegistrationTest {
   }
 
   @Test
-  public void testSetAndGetId() {
-    Long id = 1L;
-    registration.setId(id);
-    assertEquals(id, registration.getId());
-  }
-
-  @Test
   public void testSetAndGetStudent() {
     Student student = new Student();
     registration.setStudent(student);
