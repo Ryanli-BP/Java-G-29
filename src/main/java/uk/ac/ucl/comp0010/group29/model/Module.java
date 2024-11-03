@@ -16,9 +16,8 @@ public class Module {
   @GeneratedValue
   private Long id;           // Database key for Module
 
-  @ManyToOne
-  @JoinColumn(name = "student_id")
-  Student student;
+  @OneToOne(mappedBy = "module")
+  Registration registration;
 
   private String code;       // Unique code of the module
   private String name;       // Name of the module
