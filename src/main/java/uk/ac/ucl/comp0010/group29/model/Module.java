@@ -19,6 +19,9 @@ public class Module {
   @OneToOne(mappedBy = "module")
   Registration registration;
 
+  @OneToOne(mappedBy = "module")
+  Grade grade;
+
   private String code;       // Unique code of the module
   private String name;       // Name of the module
   private boolean mnc;       // Mandatory non-condonable flag
