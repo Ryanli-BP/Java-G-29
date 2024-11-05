@@ -14,6 +14,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.OneToMany;
 import java.util.ArrayList;
 import java.util.List;
+import uk.ac.ucl.comp0010.group29.exception.NoGradeAvailableException;
+import uk.ac.ucl.comp0010.group29.exception.NoRegistrationException;
 
 @Entity
 public class Student {
@@ -76,7 +78,7 @@ public class Student {
         boolean isRegistered = registrations.stream()
                 .anyMatch(registration -> registration.getModule().equals(module));
         if (isRegistered) {
-            throw new ModuleAlreadyRegisteredException("Module already registered: " + module.getCode());
+            throw new NoRegistrationException("Module already registered: " + module.getCode());
         }
         Registration registration = new Registration(this, module);
         registrations.add(registration);
