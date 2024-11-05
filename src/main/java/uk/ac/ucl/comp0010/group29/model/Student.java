@@ -43,7 +43,6 @@ public class Student {
      * @param email Student's email
      */
     public Student(String firstName, String lastName, String username, String email) {
-        this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.username = username;
