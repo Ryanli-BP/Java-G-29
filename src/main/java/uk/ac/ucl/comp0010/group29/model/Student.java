@@ -7,6 +7,7 @@
 package uk.ac.ucl.comp0010.group29.model;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -17,11 +18,12 @@ import uk.ac.ucl.comp0010.group29.exception.NoGradeAvailableException;
 import uk.ac.ucl.comp0010.group29.exception.NoRegistrationException;
 
 @Entity
+@Table(name = "student")
 public class Student {
 
-    /** initialize. */
+    /** initialize */
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String firstName;
     private String lastName;
@@ -54,50 +56,23 @@ public class Student {
         this.email = email;
     }
 
-    /**
-     * Default Constructor
-     */
-    public Student() {
-    }
-  
     /** Getters and Setters */
-    public String getFirstName() {
-        return firstName;
-    }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public float computeAverage() {
-        return (float) grades.stream()
-                .mapToInt(Grade::getScore)
-                .average()
-                .orElseThrow();
+    /**
+     * Computes the average grade of the student.
+     *
+     * @return The average grade
+     * @throws NoGradeAvailableException if no grades are available
+     */
+    public Float computeAverage() throws NoGradeAvailableException {
+        if (grades.isEmpty()) {
+            throw new NoGradeAvailableException("No grades available.");
+        }
+        float sum = 0;
+        for (Grade grade : grades) {
+            sum += grade.getScore();
+        }
+        return sum / grades.size();
     }
 
     /**
@@ -117,11 +92,11 @@ public class Student {
      * @return The grade for the module
      * @throws NoGradeAvailableException if no grade is available for the module
      */
-    public Grade getGrade(Module module) {
+    public Grade getGrade(Module module) throws NoGradeAvailableException {
         return grades.stream()
-                .filter(grade -> grade.getModule().equals(module))
-                .findFirst()
-                .orElseThrow(() -> new NoGradeAvailableException("No grade available for module: " + module.getCode()));
+            .filter(grade -> grade.getModule().equals(module))
+            .findFirst()
+            .orElseThrow(() -> new NoGradeAvailableException("No grade available for module: " + module.getCode()));
     }
 
     /**
@@ -130,11 +105,8 @@ public class Student {
      * @param module The module to be registered to
      */
     public void registerModule(Module module) {
-        boolean isRegistered = registrations.stream()
-                .anyMatch(registration -> registration.getModule().equals(module));
-        if (isRegistered) {
-            throw new NoRegistrationException("Module already registered: " + module.getCode());
-        }
+        Registration registration = new Registration(this, module);
+        registrations.add(registration);
     }
 
     public Long getId() {
