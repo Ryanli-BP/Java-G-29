@@ -4,9 +4,14 @@
  * @version 1.0
  * @author Jennifer
  */
-package uk.ac.ucl.comp0010.model;
+package uk.ac.ucl.comp0010.group29.model;
 
-import javax.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Id;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.OneToMany;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,10 +28,10 @@ public class Student {
     private String username;
     private String email;
 
-    @OneToMany(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "student")
     private List<Grade> grades = new ArrayList<>();
 
-    @OneToMany(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "student")
     private List<Registration> registrations = new ArrayList<>();
 
     /**
