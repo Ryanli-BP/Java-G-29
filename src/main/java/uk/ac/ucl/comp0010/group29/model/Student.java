@@ -21,7 +21,7 @@ public class Student {
 
     /** initialize. */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue
     private Long id;
     private String firstName;
     private String lastName;
@@ -34,6 +34,10 @@ public class Student {
     @OneToMany(mappedBy = "student")
     private List<Registration> registrations = new ArrayList<>();
 
+    /**
+     * Default constructor
+     */
+    public Student() {}
 
     /**
      * Constructor with parameters
@@ -55,7 +59,7 @@ public class Student {
      */
     public Student() {
     }
-
+  
     /** Getters and Setters */
     public String getFirstName() {
         return firstName;
@@ -96,25 +100,96 @@ public class Student {
                 .orElseThrow();
     }
 
+    /**
+     * Adds a grade to the student's list of grades.
+     *
+     * @param grade The grade to be added
+     */
     public void addGrade(Grade grade) {
         grades.add(grade);
+        grade.setStudent(this);
     }
 
-    public Grade getGrade(Module module) throws NoGradeAvailableException {
+    /**
+     * Gets the grade for a specific module.
+     *
+     * @param module The module for which the grade is needed
+     * @return The grade for the module
+     * @throws NoGradeAvailableException if no grade is available for the module
+     */
+    public Grade getGrade(Module module) {
         return grades.stream()
                 .filter(grade -> grade.getModule().equals(module))
                 .findFirst()
                 .orElseThrow(() -> new NoGradeAvailableException("No grade available for module: " + module.getCode()));
     }
 
+    /**
+     * Registers the student to a module.
+     *
+     * @param module The module to be registered to
+     */
     public void registerModule(Module module) {
         boolean isRegistered = registrations.stream()
                 .anyMatch(registration -> registration.getModule().equals(module));
         if (isRegistered) {
             throw new NoRegistrationException("Module already registered: " + module.getCode());
         }
-        Registration registration = new Registration(this, module);
-        registrations.add(registration);
-        module.getRegistrations().add(registration);
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public List<Grade> getGrades() {
+        return grades;
+    }
+
+    public void setGrades(List<Grade> grades) {
+        this.grades = grades;
+    }
+
+    public List<Registration> getRegistrations() {
+        return registrations;
+    }
+
+    public void setRegistrations(List<Registration> registrations) {
+        this.registrations = registrations;
     }
 }
