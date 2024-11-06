@@ -1,4 +1,4 @@
-package uk.ac.ucl.comp0010.group29;
+package uk.ac.ucl.comp0010.group29.model;
 
 import org.junit.jupiter.api.Test;
 import uk.ac.ucl.comp0010.group29.model.Grade;
