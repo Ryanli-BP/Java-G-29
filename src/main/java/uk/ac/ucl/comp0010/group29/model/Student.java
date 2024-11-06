@@ -7,7 +7,6 @@
 package uk.ac.ucl.comp0010.group29.model;
 
 import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
 import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -20,7 +19,7 @@ import uk.ac.ucl.comp0010.group29.exception.NoRegistrationException;
 @Entity
 public class Student {
 
-    /** initialize */
+    /** initialize. */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -51,6 +50,9 @@ public class Student {
         this.email = email;
     }
 
+    /**
+     * Default Constructor
+     */
     public Student() {
     }
 
@@ -91,7 +93,7 @@ public class Student {
         return (float) grades.stream()
                 .mapToInt(Grade::getScore)
                 .average()
-                .orElseThrow(0.0);
+                .orElseThrow();
     }
 
     public void addGrade(Grade grade) {
