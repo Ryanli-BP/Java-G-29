@@ -7,21 +7,21 @@
 package uk.ac.ucl.comp0010.group29.model;
 
 import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
 import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.OneToMany;
 import java.util.ArrayList;
 import java.util.List;
+import uk.ac.ucl.comp0010.group29.exception.NoGradeAvailableException;
+import uk.ac.ucl.comp0010.group29.exception.NoRegistrationException;
 
 @Entity
-@Table(name = "student")
 public class Student {
 
-    /** initialize */
+    /** initialize. */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue
     private Long id;
     private String firstName;
     private String lastName;
@@ -54,23 +54,50 @@ public class Student {
         this.email = email;
     }
 
-    /** Getters and Setters */
-
     /**
-     * Computes the average grade of the student.
-     *
-     * @return The average grade
-     * @throws NoGradeAvailableException if no grades are available
+     * Default Constructor
      */
-    public Float computeAverage() {
-        if (grades.isEmpty()) {
-            throw new NoGradeAvailableException("No grades available.");
-        }
-        float sum = 0;
-        for (Grade grade : grades) {
-            sum += grade.getScore();
-        }
-        return sum / grades.size();
+    public Student() {
+    }
+  
+    /** Getters and Setters */
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public float computeAverage() {
+        return (float) grades.stream()
+                .mapToInt(Grade::getScore)
+                .average()
+                .orElseThrow();
     }
 
     /**
@@ -103,9 +130,11 @@ public class Student {
      * @param module The module to be registered to
      */
     public void registerModule(Module module) {
-        Registration registration = new Registration(this, module);
-        registrations.add(registration);
-        module.getRegistrations().add(registration);
+        boolean isRegistered = registrations.stream()
+                .anyMatch(registration -> registration.getModule().equals(module));
+        if (isRegistered) {
+            throw new NoRegistrationException("Module already registered: " + module.getCode());
+        }
     }
 
     public Long getId() {
