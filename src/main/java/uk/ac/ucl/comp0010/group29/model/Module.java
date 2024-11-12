@@ -1,14 +1,16 @@
+package uk.ac.ucl.comp0010.group29.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
+
 /**
  * Represents a module that a student can register for in the database.
  *
- * @version 1.0
+ * @version 1.1
  * @author Ryan
  */
-
-package uk.ac.ucl.comp0010.group29.model;
-
-import jakarta.persistence.*;
-
 @Entity
 public class Module {
 
@@ -27,16 +29,17 @@ public class Module {
   private boolean mnc;       // Mandatory non-condonable flag
 
   /**
-   * Default constructor
+   * Default constructor.
    */
-  public Module() {}
+  public Module() {
+  }
 
   /**
-   * Constructor with parameters
+   * Constructor with parameters.
    *
    * @param code code for Module
    * @param name Module name
-   * @param mnc shows if the module is mandatory non-condonable
+   * @param mnc  shows if the module is mandatory non-condonable
    */
 
   public Module(String code, String name, boolean mnc) {
@@ -45,7 +48,14 @@ public class Module {
     this.mnc = mnc;
   }
 
-  /** Getters and Setters */
+  /** Getters and Setters. */
+  public Long getId() {
+    return id;
+  }
+
+  public void setId(Long id) {
+    this.id = id;
+  }
 
   public String getCode() {
     return code;
