@@ -18,9 +18,11 @@ public class GradeTest {
     grade.setStudent(student);
     grade.setModule(module);
     grade.setScore(90);
+    grade.setId(1L);
 
     assertEquals(student, grade.getStudent());
     assertEquals(module, grade.getModule());
     assertEquals(90, grade.getScore());
+    assertEquals(1L, grade.getId());
   }
 }
