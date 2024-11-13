@@ -64,7 +64,7 @@ public class RegistrationControllerTest {
     params.put("module_id", "COMP0010");
 
     MvcResult action = mockMvc.perform(MockMvcRequestBuilders
-        .post("/registration/addRegistration")
+        .post("/registrations/addRegistration")
         .contentType(MediaType.APPLICATION_JSON)
         .content(objectMapper.writeValueAsString(params)))
         .andReturn();

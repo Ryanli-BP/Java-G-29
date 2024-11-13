@@ -2,6 +2,8 @@ package uk.ac.ucl.comp0010.group29.controller;
 
 import java.util.Map;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -41,7 +43,7 @@ public class RegistrationController {
    * @param params the params
    * @return the response entity
    */
-  @PostMapping(value = "/registration/addRegistration")
+  @PostMapping(value = "/registrations/addRegistration")
   public ResponseEntity<Registration> addRegistration(@RequestBody Map<String, String> params) {
     Student student =
         studentRepository.findById(Long.valueOf(params.get("student_id"))).orElseThrow();
@@ -53,6 +55,18 @@ public class RegistrationController {
     registration.setModule(module);
     registration = registrationRepository.save(registration);
 
+    return ResponseEntity.ok(registration);
+  }
+
+  /**
+   * Gets registration by id.
+   *
+   * @param id the id
+   * @return the registration
+   */
+  @GetMapping(value = "/registrations/{id}")
+  public ResponseEntity<Registration> getRegistration(@PathVariable Long id) {
+    Registration registration = registrationRepository.findById(id).orElseThrow();
     return ResponseEntity.ok(registration);
   }
 }
