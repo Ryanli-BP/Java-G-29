@@ -66,7 +66,10 @@ public class RegistrationController {
    */
   @GetMapping(value = "/registrations/{id}")
   public ResponseEntity<Registration> getRegistration(@PathVariable Long id) {
-    Registration registration = registrationRepository.findById(id).orElseThrow();
+    Registration registration = registrationRepository.findById(id).orElse(null);
+    if (registration == null) {
+      return ResponseEntity.notFound().build();
+    }
     return ResponseEntity.ok(registration);
   }
 }
