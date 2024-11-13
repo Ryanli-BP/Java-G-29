@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.RestController;
 import uk.ac.ucl.comp0010.group29.model.Student;
 import uk.ac.ucl.comp0010.group29.repository.StudentRepository;
 
-
 /**
  * Student controller class to manage HTTPS.
  */
@@ -53,7 +52,10 @@ public class StudentController {
    */
   @GetMapping(value = "/students/{id}")
   public ResponseEntity<Student> getStudent(@PathVariable Long id) {
-    Student student = studentRepository.findById(id).orElseThrow();
+    Student student = studentRepository.findById(id).orElse(null);
+    if (student == null) {
+      return ResponseEntity.notFound().build();
+    }
     return ResponseEntity.ok(student);
   }
 }
