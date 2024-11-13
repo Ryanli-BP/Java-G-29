@@ -2,6 +2,8 @@ package uk.ac.ucl.comp0010.group29.controller;
 
 import java.util.Map;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -31,7 +33,7 @@ public class StudentController {
    * @param params the params
    * @return the response entity
    */
-  @PostMapping("/students/addStudents")
+  @PostMapping(value = "/students/addStudents")
   public ResponseEntity<Student> addStudent(@RequestBody Map<String, String> params) {
     Student student = new Student();
     student.setFirstName(params.get("firstName"));
@@ -40,6 +42,18 @@ public class StudentController {
     student.setEmail(params.get("email"));
     student = studentRepository.save(student);
 
+    return ResponseEntity.ok(student);
+  }
+
+  /**
+   * Gets student by id.
+   *
+   * @param id the id
+   * @return the student
+   */
+  @GetMapping(value = "/students/{id}")
+  public ResponseEntity<Student> getStudent(@PathVariable Long id) {
+    Student student = studentRepository.findById(id).orElseThrow();
     return ResponseEntity.ok(student);
   }
 }
