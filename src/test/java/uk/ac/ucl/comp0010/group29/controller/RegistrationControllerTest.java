@@ -1,6 +1,5 @@
 package uk.ac.ucl.comp0010.group29.controller;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -61,7 +60,7 @@ public class RegistrationControllerTest {
   void addRegistrationTest() throws Exception {
     Map<String, String> params = new HashMap<String, String>();
     params.put("student_id", String.valueOf(1));
-    params.put("module_id", "COMP0010");
+    params.put("module_code", "COMP0010");
 
     MvcResult action = mockMvc.perform(MockMvcRequestBuilders
         .post("/registrations/addRegistration")
