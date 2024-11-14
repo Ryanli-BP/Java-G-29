@@ -13,9 +13,11 @@ public class ModuleTest {
     module.setCode("CS102");
     module.setName("Data Structures");
     module.setMandatoryNonCondonable(false);
+    module.setId(1L);
 
     assertEquals("CS102", module.getCode());
     assertEquals("Data Structures", module.getName());
+    assertEquals(1L, module.getId());
     assertFalse(module.isMandatoryNonCondonable());
   }
 }

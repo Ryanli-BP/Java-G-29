@@ -1,14 +1,18 @@
+package uk.ac.ucl.comp0010.group29.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
+
 /**
  * Represents a module that a student can register for in the database.
  *
- * @version 1.0
+ * @version 1.1
  * @author Ryan
  */
-
-package uk.ac.ucl.comp0010.group29.model;
-
-import jakarta.persistence.*;
-
 @Entity
 public class Grade {
 
@@ -27,11 +31,11 @@ public class Grade {
   private int score;
 
   /**
-   * Constructor with parameters
+   * Constructor with parameters.
    *
    * @param student Student
-   * @param module Module
-   * @param score Score
+   * @param module  Module
+   * @param score   Score
    */
   public Grade(Student student, Module module, int score) {
     this.student = student;
@@ -40,11 +44,19 @@ public class Grade {
   }
 
   /**
-   * Default constructor
+   * Default constructor.
    */
-  public Grade() {}
+  public Grade() {
+  }
 
-  /** Getters and Setters */
+  /** Getters and Setters. */
+  public Long getId() {
+    return id;
+  }
+
+  public void setId(Long id) {
+    this.id = id;
+  }
 
   public Student getStudent() {
     return student;

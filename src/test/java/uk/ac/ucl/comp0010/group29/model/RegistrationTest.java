@@ -27,4 +27,11 @@ public class RegistrationTest {
     registration.setModule(module);
     assertEquals(module, registration.getModule());
   }
+
+  @Test
+  public void testSetAndGetId() {
+    Long id = 1L;
+    registration.setId(id);
+    assertEquals(id, registration.getId());
+  }
 }
