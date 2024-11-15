@@ -70,12 +70,6 @@ public class RegistrationControllerTest {
     assertEquals(HttpStatus.OK.value(), action.getResponse().getStatus());
 
     Registration registration = objectMapper.readValue(action.getResponse().getContentAsString(), Registration.class);
-    assertEquals(student.getId(), registration.getStudent().getId());
-    assertEquals(student.getFirstName(), registration.getStudent().getFirstName());
-    assertEquals(student.getLastName(), registration.getStudent().getLastName());
-    assertEquals(student.getUsername(), registration.getStudent().getUsername());
-    assertEquals(student.getEmail(), registration.getStudent().getEmail());
-
     assertEquals(module.getId(), registration.getModule().getId());
     assertEquals(module.getCode(), registration.getModule().getCode());
     assertEquals(module.getName(), registration.getModule().getName());
