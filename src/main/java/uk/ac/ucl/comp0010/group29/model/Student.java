@@ -1,5 +1,6 @@
 package uk.ac.ucl.comp0010.group29.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -19,7 +20,6 @@ import uk.ac.ucl.comp0010.group29.exception.NoRegistrationException;
  */
 
 @Entity
-@Table(name = "student")
 public class Student {
 
   /** Initialise Student. */
@@ -35,6 +35,7 @@ public class Student {
   private List<Grade> grades = new ArrayList<>();
 
   @OneToMany(mappedBy = "student")
+  @JsonManagedReference
   private List<Registration> registrations = new ArrayList<>();
 
   /**

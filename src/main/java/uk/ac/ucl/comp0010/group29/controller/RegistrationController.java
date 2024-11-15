@@ -48,7 +48,7 @@ public class RegistrationController {
     Student student =
         studentRepository.findById(Long.valueOf(params.get("student_id"))).orElseThrow();
     Module module =
-        moduleRepository.findById(Long.valueOf(params.get("module_code"))).orElseThrow();
+        moduleRepository.findByCode(String.valueOf(params.get("module_code"))).orElseThrow();
 
     Registration registration = new Registration();
     registration.setStudent(student);
