@@ -57,19 +57,4 @@ public class RegistrationController {
 
     return ResponseEntity.ok(registration);
   }
-
-  /**
-   * Gets registration by id.
-   *
-   * @param id the id
-   * @return the registration
-   */
-  @GetMapping(value = "/registrations/{id}")
-  public ResponseEntity<Registration> getRegistration(@PathVariable Long id) {
-    Registration registration = registrationRepository.findById(id).orElse(null);
-    if (registration == null) {
-      return ResponseEntity.notFound().build();
-    }
-    return ResponseEntity.ok(registration);
-  }
 }
