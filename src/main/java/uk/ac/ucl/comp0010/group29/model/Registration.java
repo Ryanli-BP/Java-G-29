@@ -1,5 +1,6 @@
 package uk.ac.ucl.comp0010.group29.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -18,6 +19,7 @@ public class Registration {
 
   @ManyToOne
   @JoinColumn(name = "student_id")
+  @JsonBackReference
   private Student student;
 
   @OneToOne
