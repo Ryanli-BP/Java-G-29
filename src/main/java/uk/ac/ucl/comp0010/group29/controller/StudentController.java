@@ -43,19 +43,4 @@ public class StudentController {
 
     return ResponseEntity.ok(student);
   }
-
-  /**
-   * Gets student by id.
-   *
-   * @param id the id
-   * @return the student
-   */
-  @GetMapping(value = "/students/{id}")
-  public ResponseEntity<Student> getStudent(@PathVariable Long id) {
-    Student student = studentRepository.findById(id).orElse(null);
-    if (student == null) {
-      return ResponseEntity.notFound().build();
-    }
-    return ResponseEntity.ok(student);
-  }
 }
