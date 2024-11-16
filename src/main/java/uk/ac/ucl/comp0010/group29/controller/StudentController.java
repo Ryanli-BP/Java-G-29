@@ -1,0 +1,46 @@
+package uk.ac.ucl.comp0010.group29.controller;
+
+import java.util.Map;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+import uk.ac.ucl.comp0010.group29.model.Student;
+import uk.ac.ucl.comp0010.group29.repository.StudentRepository;
+
+/**
+ * Student controller class to manage HTTPS.
+ */
+@RestController
+public class StudentController {
+  private final StudentRepository studentRepository;
+
+  /**
+   * Instantiates a new Student controller.
+   *
+   * @param studentRepository the student repository
+   */
+  public StudentController(StudentRepository studentRepository) {
+    this.studentRepository = studentRepository;
+  }
+
+  /**
+   * Add student response entity.
+   *
+   * @param params the params
+   * @return the response entity
+   */
+  @PostMapping(value = "/students/addStudents")
+  public ResponseEntity<Student> addStudent(@RequestBody Map<String, String> params) {
+    Student student = new Student();
+    student.setFirstName(params.get("firstName"));
+    student.setLastName(params.get("lastName"));
+    student.setUsername(params.get("username"));
+    student.setEmail(params.get("email"));
+    student = studentRepository.save(student);
+
+    return ResponseEntity.ok(student);
+  }
+}

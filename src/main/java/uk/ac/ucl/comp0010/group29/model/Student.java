@@ -1,11 +1,11 @@
 package uk.ac.ucl.comp0010.group29.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
 import java.util.ArrayList;
 import java.util.List;
 import uk.ac.ucl.comp0010.group29.exception.NoGradeAvailableException;
@@ -19,7 +19,6 @@ import uk.ac.ucl.comp0010.group29.exception.NoRegistrationException;
  */
 
 @Entity
-@Table(name = "student")
 public class Student {
 
   /** Initialise Student. */
@@ -35,6 +34,7 @@ public class Student {
   private List<Grade> grades = new ArrayList<>();
 
   @OneToMany(mappedBy = "student")
+  @JsonManagedReference
   private List<Registration> registrations = new ArrayList<>();
 
   /**
