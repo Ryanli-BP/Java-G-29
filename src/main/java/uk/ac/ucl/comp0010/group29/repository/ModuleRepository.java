@@ -4,8 +4,6 @@ import java.util.Optional;
 import org.springframework.data.repository.CrudRepository;
 import uk.ac.ucl.comp0010.group29.model.Module;
 
-import java.util.Optional;
-
 /**
  * The interface Module repository.
  */

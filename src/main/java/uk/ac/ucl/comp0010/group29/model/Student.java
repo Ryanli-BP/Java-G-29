@@ -31,6 +31,7 @@ public class Student {
   private String email;
 
   @OneToMany(mappedBy = "student")
+  @JsonManagedReference
   private List<Grade> grades = new ArrayList<>();
 
   @OneToMany(mappedBy = "student")

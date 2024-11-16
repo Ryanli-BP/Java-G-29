@@ -10,7 +10,10 @@ import uk.ac.ucl.comp0010.group29.repository.GradeRepository;
 import uk.ac.ucl.comp0010.group29.repository.ModuleRepository;
 import uk.ac.ucl.comp0010.group29.repository.StudentRepository;
 
+import java.util.Map;
+
 @RestController
+@RequestMapping("/grades")
 public class GradeController {
   private final StudentRepository studentRepository;
   private final ModuleRepository moduleRepository;
@@ -23,15 +26,21 @@ public class GradeController {
     this.gradeRepository = gradeRepository;
   }
 
-  @PostMapping(value = "/grades/addGrade")
-  public ResponseEntity<Grade> addGrade(@RequestBody Grade grade) {
-    Student student = studentRepository.findById(grade.getStudent().getId()).orElseThrow();
+  @PostMapping("/addGrade")
+  public ResponseEntity<Grade> addGrade(@RequestBody Map<String, String> params) {
+    Long studentId = Long.parseLong(params.get("studentId"));
+    String moduleCode = params.get("moduleCode");
+    int score = Integer.parseInt(params.get("score"));
+
+    Student student = studentRepository.findById(studentId).orElseThrow();
+    Module module = moduleRepository.findByCode(moduleCode).orElseThrow();
+
+    Grade grade = new Grade();
     grade.setStudent(student);
-
-    Module module = moduleRepository.findByCode(grade.getModule().getCode()).orElseThrow();
     grade.setModule(module);
+    grade.setScore(score);
 
-    gradeRepository.save(grade);
+    grade = gradeRepository.save(grade);
 
     return ResponseEntity.ok(grade);
   }
