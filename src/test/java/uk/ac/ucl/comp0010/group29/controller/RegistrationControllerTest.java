@@ -42,6 +42,8 @@ public class RegistrationControllerTest {
 
   @BeforeEach
   void beforeEach() {
+    moduleRepository.deleteAll();
+
     student = new Student();
     student.setFirstName("WingHo");
     student.setLastName("Yeung");
