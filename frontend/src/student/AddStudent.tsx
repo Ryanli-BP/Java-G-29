@@ -2,7 +2,7 @@ import React from "react";
 import axios from "axios";
 import { Paper, TextField, Button, Typography, Alert } from "@mui/material";
 import { EntityModelStudent } from "../api/entityModelStudent.ts";
-import { API_ENDPOINT } from "../config";
+import { API_ENDPOINT } from "../config.ts";
 
 function AddStudent(props: { update: Function }) {
   const [student, setStudent] = React.useState<EntityModelStudent>({});

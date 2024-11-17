@@ -10,7 +10,7 @@ import {
   Alert,
 } from "@mui/material";
 import { EntityModelModule } from "../api/entityModelModule.ts";
-import { API_ENDPOINT } from "../config";
+import { API_ENDPOINT } from "../config.ts";
 
 function AddModule(props: { update: Function }) {
   const [module, setModule] = React.useState<EntityModelModule>({});

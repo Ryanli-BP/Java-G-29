@@ -3,8 +3,8 @@ import axios from "axios";
 import { Breadcrumbs, Link, Typography, Alert, Grid } from "@mui/material";
 import App from "../App.tsx";
 import { EntityModelStudent } from "../api/index";
-import { API_ENDPOINT } from "../config";
-import AddStudent from "./AddStudent";
+import { API_ENDPOINT } from "../config.ts";
+import AddStudent from "./AddStudent.tsx";
 
 function Students() {
   const [students, setStudents] = React.useState<EntityModelStudent[]>([]);

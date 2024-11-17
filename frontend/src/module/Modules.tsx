@@ -3,8 +3,8 @@ import axios from "axios";
 import { Breadcrumbs, Link, Typography, Alert, Grid } from "@mui/material";
 import App from "../App.tsx";
 import { EntityModelModule } from "../api/entityModelModule.ts";
-import { API_ENDPOINT } from "../config";
-import AddModule from "./AddModule";
+import { API_ENDPOINT } from "../config.ts";
+import AddModule from "./AddModule.tsx";
 
 function Modules() {
   const [modules, setModules] = React.useState<EntityModelModule[]>([]);
