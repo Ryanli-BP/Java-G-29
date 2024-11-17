@@ -30,7 +30,7 @@ public class StudentController {
    * @param params the params
    * @return the response entity
    */
-  @PostMapping(value = "/students/addStudents")
+  @PostMapping(value = "/students/addStudent")
   public ResponseEntity<Student> addStudent(@RequestBody Map<String, String> params) {
     Student student = new Student();
     student.setFirstName(params.get("firstName"));

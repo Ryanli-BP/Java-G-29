@@ -60,8 +60,8 @@ public class GradeControllerTest {
   @Test
   void addGradeTest() throws Exception {
     Map<String, String> params = new HashMap<>();
-    params.put("studentId", String.valueOf(student.getId()));
-    params.put("moduleCode", module.getCode());
+    params.put("student_id", String.valueOf(student.getId()));
+    params.put("module_code", module.getCode());
     params.put("score", "85");
 
     MvcResult action = mockMvc.perform(MockMvcRequestBuilders

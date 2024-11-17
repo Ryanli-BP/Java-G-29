@@ -47,12 +47,11 @@ public class GradeController {
    */
   @PostMapping("/addGrade")
   public ResponseEntity<Grade> addGrade(@RequestBody Map<String, String> params) {
-    Long studentId = Long.parseLong(params.get("studentId"));
-    String moduleCode = params.get("moduleCode");
+    Student student =
+        studentRepository.findById(Long.valueOf(params.get("student_id"))).orElseThrow();
+    Module module =
+        moduleRepository.findByCode(String.valueOf(params.get("module_code"))).orElseThrow();
     int score = Integer.parseInt(params.get("score"));
-
-    Student student = studentRepository.findById(studentId).orElseThrow();
-    Module module = moduleRepository.findByCode(moduleCode).orElseThrow();
 
     Grade grade = new Grade();
     grade.setStudent(student);
