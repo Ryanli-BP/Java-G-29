@@ -12,6 +12,9 @@ import uk.ac.ucl.comp0010.group29.repository.StudentRepository;
 
 import java.util.Map;
 
+/**
+ * REST controller for managing grades.
+ */
 @RestController
 @RequestMapping("/grades")
 public class GradeController {
@@ -26,6 +29,12 @@ public class GradeController {
     this.gradeRepository = gradeRepository;
   }
 
+  /**
+   * Adds a new grade.
+   *
+   * @param params a map containing the student ID, module code, and score
+   * @return the created Grade object
+   */
   @PostMapping("/addGrade")
   public ResponseEntity<Grade> addGrade(@RequestBody Map<String, String> params) {
     Long studentId = Long.parseLong(params.get("studentId"));
