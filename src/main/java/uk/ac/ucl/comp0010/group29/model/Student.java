@@ -108,6 +108,19 @@ public class Student {
     registrations.add(registration);
   }
 
+  /**
+   * Gets registration for a specific module.
+   *
+   * @param module the module
+   * @return the registration
+   * @throws NoRegistrationException the no registration exception
+   */
+  public Registration getRegistration(Module module) throws NoRegistrationException {
+    return registrations.stream().filter(registration -> registration.getModule().equals(module)).findFirst()
+        .orElseThrow(() -> new NoRegistrationException(
+            "No registration available for module: " + module.getCode()));
+  }
+
   /** Getters and Setters. */
 
   public Long getId() {
