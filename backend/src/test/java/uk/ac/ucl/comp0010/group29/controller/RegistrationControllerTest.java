@@ -50,7 +50,7 @@ public class RegistrationControllerTest {
     student = studentRepository.save(student);
 
     module = new Module();
-    module.setCode("COMP0010");
+    module.setCode("COMP0012");
     module.setName("Software Engineering");
     module.setMandatoryNonCondonable(true);
     module = moduleRepository.save(module);
@@ -60,7 +60,7 @@ public class RegistrationControllerTest {
   void addRegistrationTest() throws Exception {
     Map<String, String> params = new HashMap<String, String>();
     params.put("student_id", String.valueOf(1));
-    params.put("module_code", "COMP0010");
+    params.put("module_code", "COMP0012");
 
     MvcResult action = mockMvc.perform(MockMvcRequestBuilders
         .post("/registrations/addRegistration")

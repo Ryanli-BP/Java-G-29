@@ -25,4 +25,15 @@ public class GradeTest {
     assertEquals(90, grade.getScore());
     assertEquals(1L, grade.getId());
   }
+
+  @Test
+    void testConstructor() {
+        Student student = new Student();
+        Module module = new Module();
+        Grade grade = new Grade(student, module, 40);
+
+        assertEquals(student, grade.getStudent());
+        assertEquals(module, grade.getModule());
+        assertEquals(40, grade.getScore());
+    }
 }

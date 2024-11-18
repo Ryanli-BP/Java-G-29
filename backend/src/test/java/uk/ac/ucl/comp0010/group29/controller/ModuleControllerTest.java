@@ -29,7 +29,7 @@ public class ModuleControllerTest {
   @Test
   void addModuleTest() throws Exception {
     Map<String, String> params = new HashMap<String, String>();
-    params.put("code", "COMP0010");
+    params.put("code", "COMP0011");
     params.put("name", "Software Engineering");
     params.put("mnc", "true");
 
@@ -40,7 +40,7 @@ public class ModuleControllerTest {
     assertEquals(HttpStatus.OK.value(), action.getResponse().getStatus());
 
     Module module = objectMapper.readValue(action.getResponse().getContentAsString(), Module.class);
-    assertEquals("COMP0010", module.getCode());
+    assertEquals("COMP0011", module.getCode());
     assertEquals("Software Engineering", module.getName());
     assertTrue(module.isMandatoryNonCondonable());
     assertNotNull(module.getId());

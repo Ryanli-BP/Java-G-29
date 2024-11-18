@@ -36,7 +36,7 @@ public class StudentControllerTest {
     params.put("email", "winghoyeung@gmail.com");
 
     MvcResult action = mockMvc.perform(
-        MockMvcRequestBuilders.post("/students/addStudents").contentType(MediaType.APPLICATION_JSON)
+        MockMvcRequestBuilders.post("/students/addStudent").contentType(MediaType.APPLICATION_JSON)
             .content(objectMapper.writeValueAsString(params))).andReturn();
     assertEquals(HttpStatus.OK.value(), action.getResponse().getStatus());
 
