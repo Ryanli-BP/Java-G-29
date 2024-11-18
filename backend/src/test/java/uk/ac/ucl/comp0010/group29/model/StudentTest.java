@@ -3,6 +3,7 @@ package uk.ac.ucl.comp0010.group29.model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import uk.ac.ucl.comp0010.group29.exception.NoGradeAvailableException;
+import uk.ac.ucl.comp0010.group29.exception.NoRegistrationException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -66,5 +67,24 @@ class StudentTest {
     student.registerModule(module);
 
     assertEquals(1, student.getRegistrations().size());
+  }
+
+  @Test
+  void testGetRegistration() throws NoRegistrationException {
+    Module module = new Module();
+    module.setCode("COMP0011");
+    student.registerModule(module);
+    Registration registration = student.getRegistration(module);
+
+    assertNotNull(registration);
+    assertEquals(module, registration.getModule());
+  }
+
+  @Test
+  void testGetRegistrationNotFound() {
+    Module module = new Module();
+    module.setCode("COMP0011");
+
+    assertThrows(NoRegistrationException.class, () -> student.getRegistration(module));
   }
 }
