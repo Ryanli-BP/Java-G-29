@@ -10,12 +10,11 @@ import java.util.ArrayList;
 import java.util.List;
 import uk.ac.ucl.comp0010.group29.exception.NoGradeAvailableException;
 import uk.ac.ucl.comp0010.group29.exception.NoRegistrationException;
-
 /**
  * This class represents a student entity in the database.
  *
- * @version 1.0
  * @author Jennifer
+ * @version 1.0
  */
 
 @Entity
@@ -107,6 +106,19 @@ public class Student {
   public void registerModule(Module module) {
     Registration registration = new Registration(this, module);
     registrations.add(registration);
+  }
+
+  /**
+   * Gets registration for a specific module.
+   *
+   * @param module the module
+   * @return the registration
+   * @throws NoRegistrationException the no registration exception
+   */
+  public Registration getRegistration(Module module) throws NoRegistrationException {
+    return registrations.stream().filter(registration -> registration.getModule().equals(module))
+        .findFirst().orElseThrow(() -> new NoRegistrationException(
+            "No registration available for module: " + module.getCode()));
   }
 
   /** Getters and Setters. */
