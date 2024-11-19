@@ -8,17 +8,17 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class NoRegistrationExceptionTest {
   @Test
   void testNoRegistrationException() {
-    Exception exception = assertThrows(NoRegistrationException.class, () -> {
+    Exception exception = Assertions.assertThrows(NoRegistrationException.class, () -> {
       throw new NoRegistrationException();
     });
-    assertEquals("No registration available", exception.getMessage());
+    Assertions.assertEquals("No registration available", exception.getMessage());
   }
 
   @Test
   void testNoRegistrationExceptionWithMessage() {
-    Exception exception = assertThrows(NoRegistrationException.class, () -> {
+    Exception exception = Assertions.assertThrows(NoRegistrationException.class, () -> {
       throw new NoRegistrationException("meow");
     });
-    assertEquals("meow", exception.getMessage());
+    Assertions.assertEquals("meow", exception.getMessage());
   }
 }
