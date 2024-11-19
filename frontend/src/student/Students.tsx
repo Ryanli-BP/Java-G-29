@@ -1,10 +1,11 @@
 import React from "react";
 import axios from "axios";
 import { Breadcrumbs, Link, Typography, Alert, Grid } from "@mui/material";
-import App from "../App.tsx";
+import App from "../App";
 import { EntityModelStudent } from "../api/index";
-import { API_ENDPOINT } from "../config.ts";
-import AddStudent from "./AddStudent.tsx";
+import { API_ENDPOINT } from "../config";
+import AddStudent from "./AddStudent";
+import UpdateStudent from "./UpdateStudent";
 
 function Students() {
   const [students, setStudents] = React.useState<EntityModelStudent[]>([]);
@@ -20,8 +21,8 @@ function Students() {
       .then((response) => {
         setStudents(response.data._embedded.students);
       })
-      .catch((response) => {
-        setError(response.message);
+      .catch((error) => {
+        setError(error.message);
       });
   }
 
@@ -33,9 +34,9 @@ function Students() {
         </Link>
         <Typography sx={{ color: "text.primary" }}>Students</Typography>
       </Breadcrumbs>
-      {error && <Alert color="error">{error}</Alert>}
+      {error && <Alert severity="error">{error}</Alert>}
       {!error && students.length < 1 && (
-        <Alert color="warning">No students</Alert>
+        <Alert severity="warning">No students</Alert>
       )}
       {students.length > 0 && (
         <>
@@ -53,35 +54,32 @@ function Students() {
               Username
             </Grid>
             <Grid item xs={4}>
-              email
+              Email
             </Grid>
           </Grid>
-          {students.map((s) => {
-            return (
-              <Grid container key={s.id} style={{ padding: "10px 0" }}>
-                <Grid item xs={2}>
-                  {s.id}
-                </Grid>
-                <Grid item xs={2}>
-                  {s.firstName}
-                </Grid>
-                <Grid item xs={2}>
-                  {s.lastName}
-                </Grid>
-                <Grid item xs={2}>
-                  {s.username}
-                </Grid>
-                <Grid item xs={4}>
-                  {s.email}
-                </Grid>
+          {students.map((s) => (
+            <Grid container key={s.id} style={{ padding: "10px 0" }}>
+              <Grid item xs={2}>
+                {s.id}
               </Grid>
-            );
-          })}
+              <Grid item xs={2}>
+                {s.firstName}
+              </Grid>
+              <Grid item xs={2}>
+                {s.lastName}
+              </Grid>
+              <Grid item xs={2}>
+                {s.username}
+              </Grid>
+              <Grid item xs={4}>
+                {s.email}
+              </Grid>
+            </Grid>
+          ))}
         </>
       )}
-      <br />
-      <br />
       <AddStudent update={updateStudents} />
+      <UpdateStudent update={updateStudents} />
     </App>
   );
 }
