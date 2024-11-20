@@ -1,8 +1,8 @@
 import React from "react";
 import axios from "axios";
-import { Paper, TextField, Button, Typography, Alert } from "@mui/material";
-import { EntityModelStudent } from "../api/entityModelStudent.ts";
-import { API_ENDPOINT } from "../config.ts";
+import { Paper, TextField, Button, Typography, Alert, Grid } from "@mui/material";
+import { EntityModelStudent } from "../api/entityModelStudent";
+import { API_ENDPOINT } from "../config";
 
 function AddStudent(props: { update: Function }) {
   const [student, setStudent] = React.useState<EntityModelStudent>({});
@@ -14,53 +14,61 @@ function AddStudent(props: { update: Function }) {
       .then(() => {
         props.update();
       })
-      .catch((response) => {
-        setError(response.message);
+      .catch((error) => {
+        setError(error.message);
       });
   }
 
   return (
-    <Paper sx={{ padding: "30px" }}>
-      <Typography variant="h5">Add/Update Student</Typography>
+    <Paper sx={{ padding: "30px", marginBottom: "30px" }}>
+      <Typography variant="h5">Add Student</Typography>
       <br />
-      <TextField
-        label="Student ID"
-        onChange={(e) => {
-          setStudent({ ...student, id: Number(e.target.value) });
-        }}
-      />
-      <TextField
-        label="Username"
-        onChange={(e) => {
-          setStudent({ ...student, username: e.target.value });
-        }}
-      />
-      <TextField
-        label="email"
-        onChange={(e) => {
-          setStudent({ ...student, email: e.target.value });
-        }}
-      />
+      <Grid container spacing={2}>
+        <Grid item xs={6}>
+          <TextField
+            fullWidth
+            label="Username"
+            onChange={(e) => {
+              setStudent({ ...student, username: e.target.value });
+            }}
+          />
+        </Grid>
+        <Grid item xs={6}>
+          <TextField
+            fullWidth
+            label="Email"
+            onChange={(e) => {
+              setStudent({ ...student, email: e.target.value });
+            }}
+          />
+        </Grid>
+      </Grid>
+      <br />
+      <Grid container spacing={2}>
+        <Grid item xs={6}>
+          <TextField
+            fullWidth
+            label="First Name"
+            onChange={(e) => {
+              setStudent({ ...student, firstName: e.target.value });
+            }}
+          />
+        </Grid>
+        <Grid item xs={6}>
+          <TextField
+            fullWidth
+            label="Last Name"
+            onChange={(e) => {
+              setStudent({ ...student, lastName: e.target.value });
+            }}
+          />
+        </Grid>
+      </Grid>
+      <br />
+      <Button onClick={request}>Add</Button>
       <br />
       <br />
-      <TextField
-        label="First Name"
-        onChange={(e) => {
-          setStudent({ ...student, firstName: e.target.value });
-        }}
-      />
-      <TextField
-        label="Last Name"
-        onChange={(e) => {
-          setStudent({ ...student, lastName: e.target.value });
-        }}
-      />
-      <br />
-      <br />
-      <Button onClick={request}>Add/Update</Button>
-      <br />
-      <br />
-      {error && <Alert color="error">{error}</Alert>}
+      {error && <Alert severity="error">{error}</Alert>}
     </Paper>
   );
 }
