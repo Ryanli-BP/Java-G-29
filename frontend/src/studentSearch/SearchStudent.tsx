@@ -2,10 +2,11 @@ import React from "react";
 import { Breadcrumbs, Typography, TextField, Button, List, ListItem, ListItemText, Alert } from "@mui/material";
 import App from "../App.tsx";
 import { getStudentInfo } from "../api/studentSearch.ts";
+import {EntityModelStudent} from "../api";
 
 function SearchStudents() {
     const [searchQuery, setSearchQuery] = React.useState("");
-    const [student, setStudent] = React.useState<any | null>(null);
+    const [student, setStudent] = React.useState<EntityModelStudent | null>(null);
     const [error, setError] = React.useState<string | null>(null);
 
     const handleSearch = () => {
