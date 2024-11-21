@@ -1,10 +1,10 @@
 package uk.ac.ucl.comp0010.group29.controller;
 
 import java.util.Map;
+import java.util.Optional;
+
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import uk.ac.ucl.comp0010.group29.model.Student;
 import uk.ac.ucl.comp0010.group29.repository.StudentRepository;
 
@@ -40,5 +40,18 @@ public class StudentController {
     student = studentRepository.save(student);
 
     return ResponseEntity.ok(student);
+  }
+
+  /**
+   * Get student by ID response entity.
+   *
+   * @param id the student ID
+   * @return the response entity
+   */
+  @GetMapping(value = "/search-students")
+  public ResponseEntity<Student> getStudentById(@RequestParam Long id) {
+    Optional<Student> student = studentRepository.findById(id);
+    return student.map(ResponseEntity::ok)
+        .orElseGet(() -> ResponseEntity.notFound().build());
   }
 }

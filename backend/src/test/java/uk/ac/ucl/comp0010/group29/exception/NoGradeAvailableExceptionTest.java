@@ -1,9 +1,7 @@
 package uk.ac.ucl.comp0010.group29.exception;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class NoGradeAvailableExceptionTest {
   @Test

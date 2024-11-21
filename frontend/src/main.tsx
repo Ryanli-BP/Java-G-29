@@ -9,11 +9,14 @@ import Home from "./Home";
 import Modules from "./module/Modules";
 import Students from "./student/Students";
 import Grades from "./grade/Grades";
+import SearchStudents from "./studentSearch/SearchStudent";
+
 
 const router = createBrowserRouter([
   { path: "/modules", element: <Modules /> },
   { path: "/students", element: <Students /> },
   { path: "/grades", element: <Grades /> },
+  { path: "/search-students", element: <SearchStudents /> },
   { path: "/", element: <Home /> },
 ]);
 
