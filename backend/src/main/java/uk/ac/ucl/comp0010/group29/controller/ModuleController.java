@@ -35,7 +35,7 @@ public class ModuleController {
     Module module = new Module();
     module.setCode(params.get("code"));
     module.setName(params.get("name"));
-    module.setMandatoryNonCondonable(Boolean.parseBoolean(params.get("mnc")));
+    module.setMnc(Boolean.parseBoolean(params.get("mnc")));
     module = moduleRepository.save(module);
     return ResponseEntity.ok(module);
   }
