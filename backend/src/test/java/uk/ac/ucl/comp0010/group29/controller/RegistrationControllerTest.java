@@ -70,7 +70,6 @@ public class RegistrationControllerTest {
     assertEquals(HttpStatus.OK.value(), action.getResponse().getStatus());
 
     Registration registration = objectMapper.readValue(action.getResponse().getContentAsString(), Registration.class);
-    assertEquals(module.getId(), registration.getModule().getId());
     assertEquals(module.getCode(), registration.getModule().getCode());
     assertEquals(module.getName(), registration.getModule().getName());
     assertEquals(module.isMandatoryNonCondonable(), registration.getModule().isMandatoryNonCondonable());

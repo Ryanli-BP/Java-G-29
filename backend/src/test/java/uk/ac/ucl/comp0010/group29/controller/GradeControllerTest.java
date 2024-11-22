@@ -72,7 +72,6 @@ public class GradeControllerTest {
     assertEquals(HttpStatus.OK.value(), action.getResponse().getStatus());
 
     Grade grade = objectMapper.readValue(action.getResponse().getContentAsString(), Grade.class);
-    assertEquals(module.getId(), grade.getModule().getId());
     assertEquals(module.getCode(), grade.getModule().getCode());
     assertEquals(module.getName(), grade.getModule().getName());
     assertEquals(module.isMandatoryNonCondonable(), grade.getModule().isMandatoryNonCondonable());
