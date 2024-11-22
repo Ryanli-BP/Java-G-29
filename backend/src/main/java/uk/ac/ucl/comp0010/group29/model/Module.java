@@ -1,9 +1,10 @@
 package uk.ac.ucl.comp0010.group29.model;
 
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
+import java.util.List;
 
 /**
  * Represents a module that a student can register for in the database.
@@ -14,17 +15,15 @@ import jakarta.persistence.OneToOne;
 @Entity
 public class Module {
 
-  @Id
-  @GeneratedValue
-  private Long id;           // Database key for Module
-
   @OneToOne(mappedBy = "module")
   Registration registration;
 
-  @OneToOne(mappedBy = "module")
-  Grade grade;
+  @OneToMany(mappedBy = "module")
+  List<Grade> grade;
 
+  @Id
   private String code;       // Unique code of the module
+
   private String name;       // Name of the module
   private boolean mnc;       // Mandatory non-condonable flag
 
@@ -49,14 +48,6 @@ public class Module {
   }
 
   /** Getters and Setters. */
-  public Long getId() {
-    return id;
-  }
-
-  public void setId(Long id) {
-    this.id = id;
-  }
-
   public String getCode() {
     return code;
   }

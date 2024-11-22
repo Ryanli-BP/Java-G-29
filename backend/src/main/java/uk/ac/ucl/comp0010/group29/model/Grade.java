@@ -27,7 +27,7 @@ public class Grade {
   private Student student;
 
 
-  @OneToOne
+  @ManyToOne
   @JoinColumn(name = "module_code")
   private Module module;
 

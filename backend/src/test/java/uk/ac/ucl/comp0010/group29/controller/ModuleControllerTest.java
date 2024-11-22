@@ -43,6 +43,5 @@ public class ModuleControllerTest {
     assertEquals("COMP0011", module.getCode());
     assertEquals("Software Engineering", module.getName());
     assertTrue(module.isMandatoryNonCondonable());
-    assertNotNull(module.getId());
   }
 }
