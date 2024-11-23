@@ -26,6 +26,7 @@ function AddStudent(props: { update: Function }) {
       <Grid container spacing={2}>
       <Grid item xs={4}>
         <TextField
+            fullWidth
             label="Student ID"
             onChange={(e) => {
               setStudent({ ...student, id: Number(e.target.value) });
