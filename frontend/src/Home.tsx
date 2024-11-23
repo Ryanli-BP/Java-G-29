@@ -28,6 +28,10 @@ function Home() {
         <ListItemButton href="/search-students">
           <ListItemText>Search Students</ListItemText>
         </ListItemButton>
+        <ListItemButton href="/registrations">
+          <ListItemText>Registrations</ListItemText>
+        </ListItemButton>
+
       </List>
     </App>
   );
