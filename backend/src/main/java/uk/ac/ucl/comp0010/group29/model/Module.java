@@ -64,11 +64,11 @@ public class Module {
     this.name = name;
   }
 
-  public boolean isMandatoryNonCondonable() {
+  public boolean getMnc() {
     return mnc;
   }
 
-  public void setMandatoryNonCondonable(boolean mnc) {
+  public void setMnc(boolean mnc) {
     this.mnc = mnc;
   }
 }

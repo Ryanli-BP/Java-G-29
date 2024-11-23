@@ -42,6 +42,6 @@ public class ModuleControllerTest {
     Module module = objectMapper.readValue(action.getResponse().getContentAsString(), Module.class);
     assertEquals("COMP0011", module.getCode());
     assertEquals("Software Engineering", module.getName());
-    assertTrue(module.isMandatoryNonCondonable());
+    assertTrue(module.getMnc());
   }
 }
