@@ -37,6 +37,16 @@ function UpdateStudent(props: { update: Function }) {
       .then(() => {
         props.update();
       })
+      .then(() => {
+        axios
+          .get(`${API_ENDPOINT}/students`)
+          .then((response) => {
+            setStudents(response.data._embedded.students);
+          })
+          .catch((error) => {
+            setError(error.message);
+          });
+      })
       .catch((error) => {
         setError(error.message);
       });

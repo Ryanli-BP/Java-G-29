@@ -29,7 +29,7 @@ function AddModule(props: { update: Function }) {
 
   return (
     <Paper sx={{ padding: "30px" }}>
-      <Typography variant="h5">Add Module</Typography>
+      <Typography variant="h5">Add/Update Module</Typography>
       <br />
       <TextField
         label="Module Code"
@@ -56,7 +56,7 @@ function AddModule(props: { update: Function }) {
         label="MNC?"
       />
       <br />
-      <Button onClick={request}>Add</Button>
+      <Button onClick={request}>Add/Update</Button>
       <br />
       <br />
       {error && <Alert color="error">{error}</Alert>}
