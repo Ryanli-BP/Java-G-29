@@ -24,7 +24,16 @@ function AddStudent(props: { update: Function }) {
       <Typography variant="h5">Add Student</Typography>
       <br />
       <Grid container spacing={2}>
-        <Grid item xs={6}>
+      <Grid item xs={4}>
+        <TextField
+            fullWidth
+            label="Student ID"
+            onChange={(e) => {
+              setStudent({ ...student, id: Number(e.target.value) });
+            }}
+          />
+        </Grid>
+        <Grid item xs={4}>
           <TextField
             fullWidth
             label="Username"
@@ -33,7 +42,7 @@ function AddStudent(props: { update: Function }) {
             }}
           />
         </Grid>
-        <Grid item xs={6}>
+        <Grid item xs={4}>
           <TextField
             fullWidth
             label="Email"
