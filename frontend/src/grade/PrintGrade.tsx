@@ -5,6 +5,7 @@ import App from "../App";
 import { API_ENDPOINT } from "../config";
 import { EntityModelGrade, EntityModelStudent, EntityModelModule } from "../api/index";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Line } from 'recharts';
+import CompareGrades from "./CompareGrades";
 
 const PrintGrade = () => {
   const [grades, setGrades] = useState<EntityModelGrade[]>([]);
@@ -188,6 +189,10 @@ const PrintGrade = () => {
             <Typography>Standard Deviation: {stdDev.toFixed(2)}</Typography>
           </>
         )}
+      </Paper>
+      <Paper style={{ padding: "20px", marginTop: "20px" }}>
+        <Typography variant="h6">Compare Grades Across Modules</Typography>
+        <CompareGrades grades={grades} modules={modules} />
       </Paper>
     </App>
   );
