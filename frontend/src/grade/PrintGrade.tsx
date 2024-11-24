@@ -4,6 +4,7 @@ import axios from "axios";
 import App from "../App";
 import { API_ENDPOINT } from "../config";
 import { EntityModelGrade, EntityModelStudent, EntityModelModule } from "../api/index";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 const PrintGrade = () => {
   const [grades, setGrades] = useState<EntityModelGrade[]>([]);
@@ -11,6 +12,7 @@ const PrintGrade = () => {
   const [selectedModule, setSelectedModule] = useState<string>("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showChart, setShowChart] = useState(false);
 
   const fetchGrades = async () => {
     setLoading(true);
@@ -37,6 +39,9 @@ const PrintGrade = () => {
           }
         })
       );
+
+      // Sort grades by student ID
+      enrichedGrades.sort((a, b) => (a.student?.id ?? 0) - (b.student?.id ?? 0));
 
       setGrades(enrichedGrades);
     } catch (err) {
@@ -66,11 +71,25 @@ const PrintGrade = () => {
 
   const handleModuleChange = (event: React.ChangeEvent<{ value: unknown }>) => {
     setSelectedModule(event.target.value as string);
+    setShowChart(false); // Reset chart visibility when module changes
   };
 
   const filteredGrades = selectedModule
     ? grades.filter((grade) => grade.module?.code === selectedModule)
     : grades;
+
+  const handleShowChart = () => {
+    setShowChart(true);
+  };
+
+  // Prepare data for the histogram
+  const histogramData = Array.from({ length: 101 }, (_, i) => ({ bin: i, count: 0 }));
+  filteredGrades.forEach((grade) => {
+    const score = grade.score ?? 0;
+    if (score >= 0 && score <= 100) {
+      histogramData[score].count += 1;
+    }
+  });
 
   return (
     <App>
@@ -78,7 +97,7 @@ const PrintGrade = () => {
         <Link underline="hover" color="inherit" href="/">
           Home
         </Link>
-        <Typography sx={{ color: "text.primary" }}>Print Grade</Typography>
+        <Typography sx={{ color: "text.primary" }}>Grades Disrtibution</Typography>
       </Breadcrumbs>
       <Paper style={{ padding: "20px" }}>
         {error && <Alert severity="error">{error}</Alert>}
@@ -96,6 +115,9 @@ const PrintGrade = () => {
             ))}
           </Select>
         </FormControl>
+        <Button variant="contained" color="primary" onClick={handleShowChart} disabled={!selectedModule}>
+          Show Diagram
+        </Button>
         {!error && filteredGrades.length > 0 && (
           <Grid container>
             <Grid item xs={4}>
@@ -126,6 +148,18 @@ const PrintGrade = () => {
           <Alert severity="warning" style={{ marginTop: "20px" }}>
             No grades found for the selected module.
           </Alert>
+        )}
+        {showChart && (
+          <ResponsiveContainer width="100%" height={400}>
+            <BarChart data={histogramData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="bin" name="Score" domain={[0, 100]} />
+              <YAxis name="Count" />
+              <Tooltip />
+              <Legend />
+              <Bar dataKey="count" fill="#8884d8" />
+            </BarChart>
+          </ResponsiveContainer>
         )}
       </Paper>
     </App>

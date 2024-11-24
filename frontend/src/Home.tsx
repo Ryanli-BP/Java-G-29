@@ -29,7 +29,7 @@ function Home() {
           <ListItemText>Search Students</ListItemText>
         </ListItemButton>
         <ListItemButton href="/print-grade">
-          <ListItemText>Print Grade</ListItemText>
+          <ListItemText>Grades Distribution</ListItemText>
         </ListItemButton>
       </List>
     </App>
