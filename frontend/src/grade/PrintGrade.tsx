@@ -4,7 +4,7 @@ import axios from "axios";
 import App from "../App";
 import { API_ENDPOINT } from "../config";
 import { EntityModelGrade, EntityModelStudent, EntityModelModule } from "../api/index";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Line } from 'recharts';
 
 const PrintGrade = () => {
   const [grades, setGrades] = useState<EntityModelGrade[]>([]);
@@ -91,13 +91,31 @@ const PrintGrade = () => {
     }
   });
 
+  // Calculate statistics
+  const scores = filteredGrades.map((grade) => grade.score ?? 0);
+  const sampleSize = scores.length;
+  const mean = scores.reduce((a, b) => a + b, 0) / sampleSize;
+  const median = scores.sort((a, b) => a - b)[Math.floor(sampleSize / 2)];
+  const mode = scores.sort((a, b) =>
+    scores.filter(v => v === a).length - scores.filter(v => v === b).length
+  ).pop();
+  const variance = scores.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / sampleSize;
+  const stdDev = Math.sqrt(variance);
+
+  // Prepare data for the normal distribution curve
+  const normalDistributionData = Array.from({ length: 101 }, (_, i) => {
+    const x = i;
+    const y = (1 / (stdDev * Math.sqrt(2 * Math.PI))) * Math.exp(-Math.pow(x - mean, 2) / (2 * Math.pow(stdDev, 2)));
+    return { x, y: y * sampleSize * 10 }; // Scale y for better visualization
+  });
+
   return (
     <App>
       <Breadcrumbs sx={{ marginBottom: "30px" }}>
         <Link underline="hover" color="inherit" href="/">
           Home
         </Link>
-        <Typography sx={{ color: "text.primary" }}>Grades Disrtibution</Typography>
+        <Typography sx={{ color: "text.primary" }}>Grades Distribution</Typography>
       </Breadcrumbs>
       <Paper style={{ padding: "20px" }}>
         {error && <Alert severity="error">{error}</Alert>}
@@ -150,16 +168,25 @@ const PrintGrade = () => {
           </Alert>
         )}
         {showChart && (
-          <ResponsiveContainer width="100%" height={400}>
-            <BarChart data={histogramData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="bin" name="Score" domain={[0, 100]} />
-              <YAxis name="Count" />
-              <Tooltip />
-              <Legend />
-              <Bar dataKey="count" fill="#8884d8" />
-            </BarChart>
-          </ResponsiveContainer>
+          <>
+            <ResponsiveContainer width="100%" height={400}>
+              <BarChart data={histogramData}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="bin" name="Score" domain={[0, 100]} />
+                <YAxis name="Count" />
+                <Tooltip />
+                <Legend />
+                <Bar dataKey="count" fill="#8884d8" />
+                <Line type="monotone" dataKey="y" data={normalDistributionData} stroke="#ff7300" dot={false} />
+              </BarChart>
+            </ResponsiveContainer>
+            <Typography variant="h6">Statistics</Typography>
+            <Typography>Sample Size: {sampleSize}</Typography>
+            <Typography>Mean: {mean.toFixed(2)}</Typography>
+            <Typography>Median: {median}</Typography>
+            <Typography>Mode: {mode}</Typography>
+            <Typography>Standard Deviation: {stdDev.toFixed(2)}</Typography>
+          </>
         )}
       </Paper>
     </App>
