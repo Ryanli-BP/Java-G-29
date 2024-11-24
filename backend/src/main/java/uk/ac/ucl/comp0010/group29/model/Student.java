@@ -22,7 +22,6 @@ public class Student {
 
   /** Initialise Student. */
   @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
   private String firstName;
   private String lastName;
