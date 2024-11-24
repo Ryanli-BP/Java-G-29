@@ -1,0 +1,135 @@
+import React, { useEffect, useState } from "react";
+import { Breadcrumbs, Link, Typography, Alert, Grid, Paper, FormControl, InputLabel, Select, MenuItem, Button } from "@mui/material";
+import axios from "axios";
+import App from "../App";
+import { API_ENDPOINT } from "../config";
+import { EntityModelGrade, EntityModelStudent, EntityModelModule } from "../api/index";
+
+const PrintGrade = () => {
+  const [grades, setGrades] = useState<EntityModelGrade[]>([]);
+  const [modules, setModules] = useState<EntityModelModule[]>([]);
+  const [selectedModule, setSelectedModule] = useState<string>("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const fetchGrades = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await axios.get(`${API_ENDPOINT}/grades`);
+      const grades = response.data._embedded.grades;
+      console.log("Grades fetched:", grades);
+
+      // Fetch student and module data for each grade
+      const enrichedGrades = await Promise.all(
+        grades.map(async (grade: EntityModelGrade) => {
+          try {
+            const studentResponse = await axios.get(grade._links.student.href);
+            const moduleResponse = await axios.get(grade._links.module.href);
+            return {
+              ...grade,
+              student: studentResponse.data,
+              module: moduleResponse.data,
+            };
+          } catch (err) {
+            console.error("Failed to fetch student or module data:", err);
+            return grade;
+          }
+        })
+      );
+
+      setGrades(enrichedGrades);
+    } catch (err) {
+      console.error("Failed to fetch grades:", err);
+      setError("Failed to fetch grades");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchModules = async () => {
+    try {
+      const response = await axios.get(`${API_ENDPOINT}/modules`);
+      const modules = response.data._embedded.modules;
+      console.log("Modules fetched:", modules);
+      setModules(modules);
+    } catch (err) {
+      console.error("Failed to fetch modules:", err);
+      setError("Failed to fetch modules");
+    }
+  };
+
+  useEffect(() => {
+    fetchGrades();
+    fetchModules();
+  }, []);
+
+  const handleModuleChange = (event: React.ChangeEvent<{ value: unknown }>) => {
+    setSelectedModule(event.target.value as string);
+  };
+
+  const filteredGrades = selectedModule
+    ? grades.filter((grade) => grade.module?.code === selectedModule)
+    : grades;
+
+  return (
+    <App>
+      <Breadcrumbs sx={{ marginBottom: "30px" }}>
+        <Link underline="hover" color="inherit" href="/">
+          Home
+        </Link>
+        <Typography sx={{ color: "text.primary" }}>Print Grade</Typography>
+      </Breadcrumbs>
+      <Paper style={{ padding: "20px" }}>
+        {error && <Alert severity="error">{error}</Alert>}
+        <FormControl fullWidth style={{ marginBottom: "20px" }}>
+          <InputLabel id="module-select-label">Select Module</InputLabel>
+          <Select
+            labelId="module-select-label"
+            value={selectedModule}
+            onChange={handleModuleChange}
+          >
+            {modules.map((module) => (
+              <MenuItem key={module.code} value={module.code}>
+                {module.code} - {module.name}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+        {!error && filteredGrades.length > 0 && (
+          <Grid container>
+            <Grid item xs={4}>
+              <strong>Student</strong>
+            </Grid>
+            <Grid item xs={4}>
+              <strong>Module</strong>
+            </Grid>
+            <Grid item xs={4}>
+              <strong>Grade</strong>
+            </Grid>
+            {filteredGrades.map((grade) => (
+              <Grid key={grade.id} container style={{ padding: "10px 0" }}>
+                <Grid item xs={4}>
+                  {grade.student && `${grade.student.firstName} ${grade.student.lastName} (${grade.student.id})`}
+                </Grid>
+                <Grid item xs={4}>
+                  {grade.module && `${grade.module.code} ${grade.module.name}`}
+                </Grid>
+                <Grid item xs={4}>
+                  {grade.score}
+                </Grid>
+              </Grid>
+            ))}
+          </Grid>
+        )}
+        {!error && filteredGrades.length === 0 && (
+          <Alert severity="warning" style={{ marginTop: "20px" }}>
+            No grades found for the selected module.
+          </Alert>
+        )}
+      </Paper>
+    </App>
+  );
+};
+
+export default PrintGrade;
