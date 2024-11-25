@@ -10,6 +10,7 @@ import Modules from "./module/Modules";
 import Students from "./student/Students";
 import Grades from "./grade/Grades";
 import SearchStudents from "./studentSearch/SearchStudent";
+import PrintGrade from "./grade/PrintGrade";
 
 
 const router = createBrowserRouter([
@@ -17,6 +18,7 @@ const router = createBrowserRouter([
   { path: "/students", element: <Students /> },
   { path: "/grades", element: <Grades /> },
   { path: "/search-students", element: <SearchStudents /> },
+  { path: "/print-grade", element: <PrintGrade /> },
   { path: "/", element: <Home /> },
 ]);
 
