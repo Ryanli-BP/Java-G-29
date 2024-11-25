@@ -63,6 +63,14 @@ function SearchStudent() {
     return "Fail";
   };
 
+  const getPassFail = (score: number) => {
+    return score >= 40 ? "Pass" : "Fail";
+  };
+
+  const countFails = () => {
+    return grades.filter((grade) => grade.score < 40).length;
+  };
+
   return (
     <Container>
       <Breadcrumbs aria-label="breadcrumb">
@@ -110,6 +118,7 @@ function SearchStudent() {
                         <TableRow>
                           <TableCell>Module</TableCell>
                           <TableCell align="right">Score</TableCell>
+                          <TableCell align="right">Pass/Fail</TableCell>
                         </TableRow>
                       </TableHead>
                       <TableBody>
@@ -119,6 +128,7 @@ function SearchStudent() {
                               {modules[grade.id] || grade.module?.code}
                             </TableCell>
                             <TableCell align="right">{grade.score}</TableCell>
+                            <TableCell align="right">{getPassFail(grade.score)}</TableCell>
                           </TableRow>
                         ))}
                       </TableBody>
@@ -130,6 +140,11 @@ function SearchStudent() {
                   <Typography variant="h6">
                     Classification: {getClassification(calculateAverageGrade())}
                   </Typography>
+                  {countFails() >= 2 && (
+                    <Typography variant="h6" color="error">
+                      Actions required: Resit/Retake
+                    </Typography>
+                  )}
                 </>
               ) : (
                 <Typography>No grades available</Typography>

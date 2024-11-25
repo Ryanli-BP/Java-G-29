@@ -9,7 +9,7 @@ import Home from "./Home";
 import Modules from "./module/Modules";
 import Students from "./student/Students";
 import Grades from "./grade/Grades";
-import SearchStudents from "./studentSearch/SearchStudent";
+import SearchStudents from "./student/SearchStudent";
 import PrintGrade from "./grade/PrintGrade";
 
 
