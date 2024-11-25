@@ -53,7 +53,7 @@ public class GradeControllerTest {
     module = new Module();
     module.setCode("COMP0010");
     module.setName("Software Engineering");
-    module.setMandatoryNonCondonable(true);
+    module.setMnc(true);
     module = moduleRepository.save(module);
   }
 
@@ -74,7 +74,7 @@ public class GradeControllerTest {
     Grade grade = objectMapper.readValue(action.getResponse().getContentAsString(), Grade.class);
     assertEquals(module.getCode(), grade.getModule().getCode());
     assertEquals(module.getName(), grade.getModule().getName());
-    assertEquals(module.isMandatoryNonCondonable(), grade.getModule().isMandatoryNonCondonable());
+    assertEquals(module.getMnc(), grade.getModule().getMnc());
 
 
     assertNotNull(grade.getId());

@@ -86,7 +86,7 @@ function AddGrade(props: { update: Function }) {
       </Select>
       <TextField
         label="Score"
-        value={grade.score ?? 0}
+        value={grade.score ?? ""}
         onChange={(e) => setGrade({ ...grade, score: e.target.value })}
       />
       <br />

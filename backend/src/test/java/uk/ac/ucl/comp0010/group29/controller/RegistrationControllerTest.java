@@ -52,7 +52,7 @@ public class RegistrationControllerTest {
     module = new Module();
     module.setCode("COMP0012");
     module.setName("Software Engineering");
-    module.setMandatoryNonCondonable(true);
+    module.setMnc(true);
     module = moduleRepository.save(module);
   }
 
@@ -72,7 +72,7 @@ public class RegistrationControllerTest {
     Registration registration = objectMapper.readValue(action.getResponse().getContentAsString(), Registration.class);
     assertEquals(module.getCode(), registration.getModule().getCode());
     assertEquals(module.getName(), registration.getModule().getName());
-    assertEquals(module.isMandatoryNonCondonable(), registration.getModule().isMandatoryNonCondonable());
+    assertEquals(module.getMnc(), registration.getModule().getMnc());
 
     assertNotNull(registration.getId());
   }
