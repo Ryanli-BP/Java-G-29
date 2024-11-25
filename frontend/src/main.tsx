@@ -11,6 +11,7 @@ import Students from "./student/Students";
 import Grades from "./grade/Grades";
 import SearchStudents from "./studentSearch/SearchStudent";
 import Registrations from "./registration/Registrations";
+import SearchStudents from "./student/SearchStudent";
 import PrintGrade from "./grade/PrintGrade";
 
 
