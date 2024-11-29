@@ -53,8 +53,9 @@ public class StudentControllerTest {
 
   @Test
   void getStudentByIdTest() throws Exception {
-    MvcResult action = mockMvc.perform(
-        MockMvcRequestBuilders.get("/search-students").param("id", "3")).andReturn();
+    MvcResult action =
+        mockMvc.perform(MockMvcRequestBuilders.get("/search-students").param("id", "3"))
+            .andReturn();
     assertEquals(HttpStatus.OK.value(), action.getResponse().getStatus());
 
     Student student =
@@ -68,8 +69,9 @@ public class StudentControllerTest {
 
   @Test
   void getStudentByIdNotFoundTest() throws Exception {
-    MvcResult action = mockMvc.perform(
-        MockMvcRequestBuilders.get("/search-students").param("id", "4")).andReturn();
+    MvcResult action =
+        mockMvc.perform(MockMvcRequestBuilders.get("/search-students").param("id", "4"))
+            .andReturn();
     assertEquals(HttpStatus.NOT_FOUND.value(), action.getResponse().getStatus());
   }
 }

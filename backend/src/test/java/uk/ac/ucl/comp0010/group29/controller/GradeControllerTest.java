@@ -62,15 +62,15 @@ public class GradeControllerTest {
     module.setName("Software Engineering");
     module.setMnc(true);
     module = moduleRepository.save(module);
-
-    registration = new Registration();
-    registration.setStudent(student);
-    registration.setModule(module);
-    registration = registrationRepository.save(registration);
   }
 
   @Test
   void addGradeTest() throws Exception {
+    registration = new Registration();
+    registration.setStudent(student);
+    registration.setModule(module);
+    registration = registrationRepository.save(registration);
+
     Map<String, String> params = new HashMap<>();
     params.put("student_id", String.valueOf(student.getId()));
     params.put("module_code", module.getCode());
@@ -89,5 +89,26 @@ public class GradeControllerTest {
     assertEquals(module.getMnc(), grade.getModule().getMnc());
 
     assertNotNull(grade.getId());
+  }
+
+  @Test
+  void addGradeNoRegistrationTest() throws Exception {
+    module = new Module();
+    module.setCode("COMP0001");
+    module.setName("Engineering");
+    module.setMnc(false);
+    module = moduleRepository.save(module);
+
+    Map<String, String> params = new HashMap<>();
+    params.put("student_id", String.valueOf(student.getId()));
+    params.put("module_code", module.getCode());
+    params.put("score", "70");
+
+    MvcResult action = mockMvc.perform(MockMvcRequestBuilders
+            .post("/grades/addGrade")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(params)))
+        .andReturn();
+    assertEquals(HttpStatus.BAD_REQUEST.value(), action.getResponse().getStatus());
   }
 }
