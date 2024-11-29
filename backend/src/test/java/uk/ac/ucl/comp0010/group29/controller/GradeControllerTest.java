@@ -13,9 +13,11 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import uk.ac.ucl.comp0010.group29.model.Grade;
 import uk.ac.ucl.comp0010.group29.model.Module;
+import uk.ac.ucl.comp0010.group29.model.Registration;
 import uk.ac.ucl.comp0010.group29.model.Student;
 import uk.ac.ucl.comp0010.group29.repository.ModuleRepository;
 import uk.ac.ucl.comp0010.group29.repository.StudentRepository;
+import uk.ac.ucl.comp0010.group29.repository.RegistrationRepository;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -38,8 +40,12 @@ public class GradeControllerTest {
   @Autowired
   private ModuleRepository moduleRepository;
 
+  @Autowired
+  private RegistrationRepository registrationRepository;
+
   Student student;
   Module module;
+  Registration registration;
 
   @BeforeEach
   void beforeEach() {
@@ -56,6 +62,11 @@ public class GradeControllerTest {
     module.setName("Software Engineering");
     module.setMnc(true);
     module = moduleRepository.save(module);
+
+    registration = new Registration();
+    registration.setStudent(student);
+    registration.setModule(module);
+    registration = registrationRepository.save(registration);
   }
 
   @Test
@@ -76,6 +87,7 @@ public class GradeControllerTest {
     assertEquals(module.getCode(), grade.getModule().getCode());
     assertEquals(module.getName(), grade.getModule().getName());
     assertEquals(module.getMnc(), grade.getModule().getMnc());
-    assertEquals(student.getId(), grade.getStudent().getId());
+
+    assertNotNull(grade.getId());
   }
 }

@@ -30,9 +30,9 @@ public class GradeController {
   /**
    * Instantiates a new Grade controller.
    *
-   * @param studentRepository the student repository
-   * @param moduleRepository  the module repository
-   * @param gradeRepository   the grade repository
+   * @param studentRepository      the student repository
+   * @param moduleRepository       the module repository
+   * @param gradeRepository        the grade repository
    * @param registrationRepository the registration repository
    */
   @Autowired
@@ -56,14 +56,15 @@ public class GradeController {
         studentRepository.findById(Long.valueOf(params.get("student_id"))).orElseThrow();
     Module module =
         moduleRepository.findByCode(String.valueOf(params.get("module_code"))).orElseThrow();
-    int score = Integer.parseInt(params.get("score"));
 
     // Check if registration exists
     Registration registration = registrationRepository.findByStudentAndModule(student, module);
     if (registration == null) {
-      return ResponseEntity.badRequest().body("No registration exists between the student and module");
+      return ResponseEntity.badRequest()
+          .body("No registration exists between the student and module");
     }
 
+    int score = Integer.parseInt(params.get("score"));
     Grade grade = new Grade();
     grade.setStudent(student);
     grade.setModule(module);

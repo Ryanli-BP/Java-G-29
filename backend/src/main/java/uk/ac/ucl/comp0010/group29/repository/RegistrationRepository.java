@@ -9,5 +9,12 @@ import uk.ac.ucl.comp0010.group29.model.Student;
  * The interface Registration repository.
  */
 public interface RegistrationRepository extends CrudRepository<Registration, Long> {
+  /**
+   * Find by student and module registration.
+   *
+   * @param student the student
+   * @param module  the module
+   * @return the registration
+   */
   Registration findByStudentAndModule(Student student, Module module);
 }
