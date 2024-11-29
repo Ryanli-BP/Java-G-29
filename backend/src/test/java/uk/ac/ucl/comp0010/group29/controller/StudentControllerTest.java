@@ -30,6 +30,7 @@ public class StudentControllerTest {
   @Test
   void addStudentTest() throws Exception {
     Map<String, String> params = new HashMap<String, String>();
+    params.put("student_id", "3");
     params.put("firstName", "WingHo");
     params.put("lastName", "Yeung");
     params.put("username", "winghoyeung");
@@ -46,7 +47,6 @@ public class StudentControllerTest {
     assertEquals("Yeung", student.getLastName());
     assertEquals("winghoyeung", student.getUsername());
     assertEquals("winghoyeung@gmail.com", student.getEmail());
-
-    assertNotNull(student.getId());
+    assertEquals(3, student.getId());
   }
 }

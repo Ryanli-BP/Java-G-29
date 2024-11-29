@@ -44,6 +44,7 @@ public class GradeControllerTest {
   @BeforeEach
   void beforeEach() {
     student = new Student();
+    student.setId(1L);
     student.setFirstName("WingHo");
     student.setLastName("Yeung");
     student.setUsername("winghoyeung");
@@ -75,8 +76,6 @@ public class GradeControllerTest {
     assertEquals(module.getCode(), grade.getModule().getCode());
     assertEquals(module.getName(), grade.getModule().getName());
     assertEquals(module.getMnc(), grade.getModule().getMnc());
-
-
-    assertNotNull(grade.getId());
+    assertEquals(student.getId(), grade.getStudent().getId());
   }
 }
