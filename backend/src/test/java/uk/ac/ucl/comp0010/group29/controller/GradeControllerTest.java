@@ -13,9 +13,11 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import uk.ac.ucl.comp0010.group29.model.Grade;
 import uk.ac.ucl.comp0010.group29.model.Module;
+import uk.ac.ucl.comp0010.group29.model.Registration;
 import uk.ac.ucl.comp0010.group29.model.Student;
 import uk.ac.ucl.comp0010.group29.repository.ModuleRepository;
 import uk.ac.ucl.comp0010.group29.repository.StudentRepository;
+import uk.ac.ucl.comp0010.group29.repository.RegistrationRepository;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -38,12 +40,17 @@ public class GradeControllerTest {
   @Autowired
   private ModuleRepository moduleRepository;
 
+  @Autowired
+  private RegistrationRepository registrationRepository;
+
   Student student;
   Module module;
+  Registration registration;
 
   @BeforeEach
   void beforeEach() {
     student = new Student();
+    student.setId(1L);
     student.setFirstName("WingHo");
     student.setLastName("Yeung");
     student.setUsername("winghoyeung");
@@ -59,6 +66,11 @@ public class GradeControllerTest {
 
   @Test
   void addGradeTest() throws Exception {
+    registration = new Registration();
+    registration.setStudent(student);
+    registration.setModule(module);
+    registration = registrationRepository.save(registration);
+
     Map<String, String> params = new HashMap<>();
     params.put("student_id", String.valueOf(student.getId()));
     params.put("module_code", module.getCode());
@@ -76,7 +88,27 @@ public class GradeControllerTest {
     assertEquals(module.getName(), grade.getModule().getName());
     assertEquals(module.getMnc(), grade.getModule().getMnc());
 
-
     assertNotNull(grade.getId());
+  }
+
+  @Test
+  void addGradeNoRegistrationTest() throws Exception {
+    module = new Module();
+    module.setCode("COMP0001");
+    module.setName("Engineering");
+    module.setMnc(false);
+    module = moduleRepository.save(module);
+
+    Map<String, String> params = new HashMap<>();
+    params.put("student_id", String.valueOf(student.getId()));
+    params.put("module_code", module.getCode());
+    params.put("score", "70");
+
+    MvcResult action = mockMvc.perform(MockMvcRequestBuilders
+            .post("/grades/addGrade")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(params)))
+        .andReturn();
+    assertEquals(HttpStatus.BAD_REQUEST.value(), action.getResponse().getStatus());
   }
 }

@@ -43,6 +43,7 @@ public class RegistrationControllerTest {
   @BeforeEach
   void beforeEach() {
     student = new Student();
+    student.setId(2L);
     student.setFirstName("WingHo");
     student.setLastName("Yeung");
     student.setUsername("winghoyeung");

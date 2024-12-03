@@ -1,6 +1,7 @@
 package uk.ac.ucl.comp0010.group29.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -30,6 +31,7 @@ public class StudentControllerTest {
   @Test
   void addStudentTest() throws Exception {
     Map<String, String> params = new HashMap<String, String>();
+    params.put("student_id", "3");
     params.put("firstName", "WingHo");
     params.put("lastName", "Yeung");
     params.put("username", "winghoyeung");
@@ -46,7 +48,30 @@ public class StudentControllerTest {
     assertEquals("Yeung", student.getLastName());
     assertEquals("winghoyeung", student.getUsername());
     assertEquals("winghoyeung@gmail.com", student.getEmail());
+    assertEquals(3, student.getId());
+  }
 
-    assertNotNull(student.getId());
+  @Test
+  void getStudentByIdTest() throws Exception {
+    MvcResult action =
+        mockMvc.perform(MockMvcRequestBuilders.get("/search-students").param("id", "3"))
+            .andReturn();
+    assertEquals(HttpStatus.OK.value(), action.getResponse().getStatus());
+
+    Student student =
+        objectMapper.readValue(action.getResponse().getContentAsString(), Student.class);
+    assertEquals("WingHo", student.getFirstName());
+    assertEquals("Yeung", student.getLastName());
+    assertEquals("winghoyeung", student.getUsername());
+    assertEquals("winghoyeung@gmail.com", student.getEmail());
+    assertEquals(3, student.getId());
+  }
+
+  @Test
+  void getStudentByIdNotFoundTest() throws Exception {
+    MvcResult action =
+        mockMvc.perform(MockMvcRequestBuilders.get("/search-students").param("id", "4"))
+            .andReturn();
+    assertEquals(HttpStatus.NOT_FOUND.value(), action.getResponse().getStatus());
   }
 }
