@@ -3,7 +3,7 @@ import { Breadcrumbs, Link, Typography, Alert, Grid, Paper, FormControl, InputLa
 import axios from "axios";
 import App from "../App";
 import { API_ENDPOINT } from "../config";
-import { EntityModelGrade, EntityModelStudent, EntityModelModule } from "../api/index";
+import { EntityModelGrade, EntityModelModule } from "../api/index";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Line } from 'recharts';
 import CompareGrades from "./CompareGrades";
 
