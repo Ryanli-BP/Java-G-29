@@ -30,8 +30,8 @@ public class StudentController {
   /**
    * Adds new student.
    *
-   * @param params the params
-   * @return the response entity
+   * @param params the map containing the student ID, first name, last name, username, and email
+   * @return the student object created or an error if a problem occurs when creating the student
    */
   @PostMapping(value = "/students/addStudent")
   public ResponseEntity<Student> addStudent(@RequestBody Map<String, String> params) {

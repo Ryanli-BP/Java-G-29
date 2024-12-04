@@ -1,7 +1,7 @@
 package uk.ac.ucl.comp0010.group29.exception;
 
 /**
- * The exception for no grade available.
+ * The exception for when there is no grade available when getting the grade.
  */
 public class NoGradeAvailableException extends Exception {
 
@@ -15,7 +15,7 @@ public class NoGradeAvailableException extends Exception {
   /**
    * Instantiates a new NoGradeAvailable exception.
    *
-   * @param string the string
+   * @param string the custom exception message
    */
   public NoGradeAvailableException(String string) {
     super(string);

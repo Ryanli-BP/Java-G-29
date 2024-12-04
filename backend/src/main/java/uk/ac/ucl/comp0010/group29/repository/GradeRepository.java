@@ -4,7 +4,7 @@ import org.springframework.data.repository.CrudRepository;
 import uk.ac.ucl.comp0010.group29.model.Grade;
 
 /**
- * The interface Grade repository.
+ * The Grade CRUD repository.
  */
 public interface GradeRepository extends CrudRepository<Grade, Long> {
 }
