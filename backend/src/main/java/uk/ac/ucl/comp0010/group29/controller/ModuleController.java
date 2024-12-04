@@ -25,7 +25,7 @@ public class ModuleController {
   }
 
   /**
-   * Adds a new module
+   * Adds a new module.
    *
    * @param params the map containing the module code, name, and mnc status
    * @return the module object created or an error message if setting from params fails
