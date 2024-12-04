@@ -9,7 +9,7 @@ import uk.ac.ucl.comp0010.group29.model.Module;
 import uk.ac.ucl.comp0010.group29.model.Student;
 
 /**
- * Rest configuration class to expose ids for entities.
+ * Rest configuration class to expose ids for entities in the frontend.
  */
 @Configuration
 public class RestConfiguration implements RepositoryRestConfigurer {

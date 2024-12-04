@@ -2,8 +2,6 @@ package uk.ac.ucl.comp0010.group29.controller;
 
 import java.util.Map;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -15,7 +13,7 @@ import uk.ac.ucl.comp0010.group29.repository.RegistrationRepository;
 import uk.ac.ucl.comp0010.group29.repository.StudentRepository;
 
 /**
- * Registration controller manages registration objects.
+ * REST controller manages registration objects.
  */
 @RestController
 public class RegistrationController {
@@ -24,7 +22,7 @@ public class RegistrationController {
   private final RegistrationRepository registrationRepository;
 
   /**
-   * Instantiates a new Registration controller.
+   * Instantiates a new Registration controller object.
    *
    * @param studentRepository      the student repository
    * @param moduleRepository       the module repository
@@ -38,10 +36,10 @@ public class RegistrationController {
   }
 
   /**
-   * Add registration response entity.
+   * Adds a new registration between a student and a module.
    *
-   * @param params the params
-   * @return the response entity
+   * @param params the map containing the student ID and module code
+   * @return the registration object created or an error message if creating registration fails
    */
   @PostMapping(value = "/registrations/addRegistration")
   public ResponseEntity<Registration> addRegistration(@RequestBody Map<String, String> params) {
