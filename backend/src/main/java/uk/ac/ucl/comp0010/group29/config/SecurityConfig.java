@@ -12,7 +12,7 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 /**
- * CORS Configuration class to change security.
+ * CORS Configuration class to change security between frontend and backend.
  */
 @Configuration
 public class SecurityConfig {
