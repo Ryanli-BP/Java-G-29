@@ -9,7 +9,7 @@ import uk.ac.ucl.comp0010.group29.model.Module;
 import uk.ac.ucl.comp0010.group29.repository.ModuleRepository;
 
 /**
- * Controller for module objects.
+ * REST controller for module objects.
  */
 @RestController
 public class ModuleController {
@@ -25,10 +25,10 @@ public class ModuleController {
   }
 
   /**
-   * Add module response entity.
+   * Adds a new module.
    *
-   * @param params the params
-   * @return the response entity
+   * @param params the map containing the module code, name, and mnc status
+   * @return the module object created or an error message if setting from params fails
    */
   @PostMapping(value = "/modules/addModule")
   public ResponseEntity<Module> addModule(@RequestBody Map<String, String> params) {

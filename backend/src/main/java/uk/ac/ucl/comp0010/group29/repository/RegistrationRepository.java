@@ -6,7 +6,7 @@ import uk.ac.ucl.comp0010.group29.model.Registration;
 import uk.ac.ucl.comp0010.group29.model.Student;
 
 /**
- * The interface Registration repository.
+ * The Registration CRUD repository.
  */
 public interface RegistrationRepository extends CrudRepository<Registration, Long> {
   /**

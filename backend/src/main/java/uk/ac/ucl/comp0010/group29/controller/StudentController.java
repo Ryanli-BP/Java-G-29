@@ -12,7 +12,7 @@ import uk.ac.ucl.comp0010.group29.model.Student;
 import uk.ac.ucl.comp0010.group29.repository.StudentRepository;
 
 /**
- * Student controller class to manage HTTPS.
+ * REST controller class to manage Student objects.
  */
 @RestController
 public class StudentController {
@@ -28,10 +28,10 @@ public class StudentController {
   }
 
   /**
-   * Add student response entity.
+   * Adds new student.
    *
-   * @param params the params
-   * @return the response entity
+   * @param params the map containing the student ID, first name, last name, username, and email
+   * @return the student object created or an error if a problem occurs when creating the student
    */
   @PostMapping(value = "/students/addStudent")
   public ResponseEntity<Student> addStudent(@RequestBody Map<String, String> params) {
@@ -47,10 +47,10 @@ public class StudentController {
   }
 
   /**
-   * Get student by ID response entity.
+   * Gets student by ID from the repository.
    *
    * @param id the student ID
-   * @return the response entity
+   * @return the student or a 404 response if not found
    */
   @GetMapping(value = "/search-students")
   public ResponseEntity<Student> getStudentById(@RequestParam Long id) {
